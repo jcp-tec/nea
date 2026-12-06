@@ -2,7 +2,9 @@
 
 A landing page é executada em um projeto Docker Compose independente, em
 `/docker/lp-ninaentreamigas`. O compose não publica portas no host: o Traefik
-encaminha o domínio ao Nginx pela rede Docker compartilhada.
+(que roda em modo `host` no VPS) encaminha o domínio ao Nginx pela rede padrão
+do próprio projeto, `lp-ninaentreamigas_default`, criada pelo Docker Compose.
+Não há rede externa nem compartilhada com outros projetos, como o `jcp-site`.
 
 ## Configuração necessária no repositório `jcp-tec/nea`
 
@@ -10,7 +12,6 @@ Em **Settings → Secrets and variables → Actions**, cadastre:
 
 - Secret `VPS_HOST`: IPv4 público confirmado ou hostname SSH do VPS.
 - Secret `VPS_SSH_KEY`: chave privada de deploy autorizada no VPS.
-- Variable `TRAEFIK_NETWORK`: nome exato da rede Docker compartilhada com o Traefik.
 - Variable `VPS_DEPLOY_ENABLED`: `true`, somente depois de confirmar os itens acima e configurar o DNS.
 
 O workflow `Deploy landing page to Hostinger VPS` roda em pushes na `main`, mas
@@ -18,8 +19,9 @@ fica ignorado até `VPS_DEPLOY_ENABLED` ser definido como `true`. Também pode s
 executado manualmente em **Actions** após essa configuração.
 
 O container usa o resolvedor TLS `letsencrypt` e o entrypoint `websecure`,
-conforme a configuração existente do Traefik descrita no plano. O arquivo
-`deploy/compose.yml` exige `TRAEFIK_NETWORK`; ele não cria nem modifica a rede.
+conforme a configuração existente do Traefik no VPS. O arquivo
+`deploy/compose.yml` cria apenas a rede padrão do projeto e não modifica
+nenhuma outra rede.
 
 ## DNS e TLS
 
