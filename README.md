@@ -8,11 +8,11 @@ Um café da manhã entre amigas, em grupo pequeno, para transformar ideias em pr
 
 ## O encontro
 
-- **Quando:** todas as quartas-feiras, das 7h30 às 8h30 (café da manhã)
-- **Primeiro encontro:** quarta-feira, 9 de dezembro de 2026
+- **Quando:** quarta-feira, das 7h30 às 8h30 (café da manhã)
+- **Primeiro encontro:** quarta-feira, 9 de dezembro de 2026 — só esta data está aberta
 - **Onde:** Entre Amigas, bairro São Lourenço, Curitiba
 - **Quanto:** R$ 150 por encontro
-- **Vagas:** apenas 5 por encontro
+- **Vagas:** apenas 5 — quando esgotar, as inscrições fecham
 
 > Nosso encontro é quarta-feira.
 
